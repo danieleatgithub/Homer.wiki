@@ -1,4 +1,4 @@
-{{#vardefine:imageroot|https://raw.githubusercontent.com/danieleatgithub/Homer/master/wikiimages/}}
+{{#vardefine:imageroot|(https://raw.githubusercontent.com/danieleatgithub/Homer/master/wikiimages/)}}
 [[{{#var:imageroot}}/khead.JPG| 400 px]]
 
 
