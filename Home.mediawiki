@@ -1,3 +1,4 @@
+{{#vardefine:imageroot|eeeee:}}
 Homer is my experimental 'Smart Home Box'
 
 ==Development Enviroment==
