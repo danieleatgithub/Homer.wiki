@@ -1,6 +1,6 @@
 {{#vardefine:imageroot|1}}
 
-{{#if: {{#var:imageroot}} | [[https://raw.githubusercontent.com/danieleatgithub/Homer/master/wikiimages/khead.JPG| 400 px]] |[[File:khead.JPG| 400 px]] }}
+{{#if: {{#var:imageroot}} | [[https://raw.githubusercontent.com/danieleatgithub/Homer/master/wikiimages/khead.JPG| 400 px]] | [[File:khead.JPG| 400 px]] }}
 
 
 Homer is my experimental 'Smart Home Box'
