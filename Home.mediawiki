@@ -1,4 +1,4 @@
-[[https://raw.githubusercontent.com/danieleatgithub/Homer/master/wikiimages/khead.JPG| 400 px]] 
+[[https://raw.githubusercontent.com/danieleatgithub/Homer/master/wikiimages/khead.jpg| 400 px]] 
 
 
 Homer is my experimental 'Smart Home Box'
