@@ -161,11 +161,11 @@ The build and download of all packages in this example has been completed in 2h1
 
 Change the toolchain in Eclipse project properties from the old buildroot
 
-[[File:buildera.jpg| 400 px]]
+[[https://raw.githubusercontent.com/danieleatgithub/Homer/master/wikiimages/buildera.jpg| 400 px]]
 
 To the new buildroot and clean,distclean,reconfigure and rebuild all project
 
-[[File:buildnew.jpg| 400 px]]
+[[https://raw.githubusercontent.com/danieleatgithub/Homer/master/wikiimages/buildnew.jpg| 400 px]]
 
 * Rebuild index and check opening system include define
 * Change debug configuration to the new toolchain DA FARE MA NON LO RITROVO ????
