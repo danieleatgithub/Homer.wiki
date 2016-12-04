@@ -1,6 +1,3 @@
-[[https://raw.githubusercontent.com/danieleatgithub/Homer/master/wikiimages/khead.jpg| 400 px]] 
-
-
 Homer is my experimental 'Smart Home Box'
 
 ==Development Enviroment==
