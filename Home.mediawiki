@@ -124,7 +124,7 @@ Check all removed options in the new version
 Check on the acme site the last supported kernel [http://www.acmesystems.it/compile_linux_4_4 www.acmesystems.it] and
 select manually the kernel header version.
 
-[[https://raw.githubusercontent.com/danieleatgithub/Homer/master/wikiimages/khead.JPG| 400 px]]
+[[https://github.com/danieleatgithub/wikimages/blob/master/khead.JPG| 400 px]]
 
 At the bottom there are all the removed options in the new release, verify that there is no option selected.
 
@@ -163,11 +163,11 @@ The build and download of all packages in this example has been completed in 2h1
 
 Change the toolchain in Eclipse project properties from the old buildroot
 
-[[https://raw.githubusercontent.com/danieleatgithub/Homer/master/wikiimages/buildera.jpg| 400 px]]
+[[https://github.com/danieleatgithub/wikimages/blob/master/buildera.jpg| 400 px]]
 
 To the new buildroot and clean,distclean,reconfigure and rebuild all project
 
-[[https://raw.githubusercontent.com/danieleatgithub/Homer/master/wikiimages/buildnew.jpg| 400 px]]
+[https://github.com/danieleatgithub/wikimages/blob/master/buildnew.jpg| 400 px]]
 
 * Rebuild index and check opening system include define
 * Change debug configuration to the new toolchain DA FARE MA NON LO RITROVO ????
