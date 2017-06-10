@@ -1,5 +1,279 @@
 This wiki is a mirror of the original wiki page update on my development enviroment.
 -------------------------------------------------------------------------------------
+Homer is my experimental 'Smart Home Box'
+
+
+==Backlog==
+{| class="wikitable"
+!Item
+!Package
+!State
+!Homer
+!Emulator
+!Description
+|-
+|Refactoring
+|Development
+|{{completato}}
+|{{fatto}}
+|{{fatto}}
+|Add licence disclaimer
+|-
+|Refactoring
+|Development
+|{{completato}}
+|{{fatto}}
+|{{fatto}}
+|Class split
+|-
+|Refactoring
+|Development
+|{{incorso}}
+|Y
+|Y
+|const refactor
+|-
+|Refactoring
+|Development
+|{{incorso}}
+|Y
+|Y
+|Code comment
+|-
+|Refactoring
+|Development
+|{{incoda}}
+|Y
+|Y
+|Code reduction
+|-
+|Sensor Refactoring
+|Development
+|{{incoda}}
+|Y
+|Y
+|Factory pattern for creation
+|-
+|Sensor Refactoring
+|Development
+|{{completato}}
+|{{fatto}}
+|{{fatto}}
+|Decorator pattern in menuAble per le diverse rappresentazioni dei sensori, per menu, per log csv ecc....
+|-
+|ina219 and new power
+|Hardware
+|{{fatto}}
+|Y
+|N
+|Add current sensor and remove 3.3 power line
+|-
+|RTC
+|Hardware
+|{{fatto}}
+|Y
+|N
+|Enable RTC and add external battery
+|-
+|Power Supply
+|Hardware
+|{{fatto}}
+|Y
+|N
+|Embedded power supply
+|-
+|Add ina219 sensor
+|Development
+|{{fatto}}
+|Y
+|Y
+|Add devel for new sensor
+|-
+|SD Burner
+|Development
+|{{incoda}}
+|Y
+|N
+|Burn an iso for remote burner according to geometry
+|-
+|Sensor monitor
+|Development
+|{{completato}}
+|{{fatto}}
+|{{fatto}}
+|Collect and log in csv temp and pressure sensor.
+|-
+|SW update
+|swupdate
+|{{incoda}}
+|Y
+|N
+|http://sbabic.github.io/swupdate/ Update with a new image from buildroot
+|-
+|Database
+|sqlite3
+|{{incoda}}
+|Y
+|Y
+|https://sqlite.org/
+|-
+|WEB interface
+|django
+|{{incoda}}
+|Y
+|Y
+|https://www.djangoproject.com/ (homepage like tutorial)
+|-
+|System sensor
+|Development
+|{{incoda}}
+|Y
+|Y
+|Add event for sysinfo to monitor system and after transform sysinfo in a sensor [http://www.mjmwired.net/kernel/Documentation/filesystems/proc.txt#1212 link] [http://blog.monitorscout.com/2014/06/26/accurate-cpu-usage-measurement-on-linux/ link] [https://web.archive.org/web/20160514005810/http://blog.monitorscout.com/2014/06/26/accurate-cpu-usage-measurement-on-linux link]
+|}
+
+==Development Enviroment==
+All source files and eclipse Luna are installed on a separated disk
+ /dev/sdb on /wks type ext4 (rw,relatime,errors=remount-ro,data=ordered)
+
+{| class="wikitable"
+|+Folders map
+|-
+|/wks/workspace
+|eclipse workspace, kickad workspace, with and without git 
+|-
+|/wks/local
+|local library compiled for emulation and test 
+|}
+
+[[Installed Packages]]
+[[File:pkg.zip]]
+
+local library compiled for emulation and test are installed in /wks/local/ and added to library path
+ root@debian64-devel:/etc/ld.so.conf.d# cat 99wks.conf
+ /wks/local/lib/
+
+===Burn the SDcard===
+All scripts are in SDBuilder eclipse project. Go into the folder
+
+ cd /wks/workspace/Homer/SDBuilder
+
+BURN.sh
+config_backups
+enviroment.sh
+README
+RESTORE.sh
+SAVE.sh
+SDscripts
+
+==Boot experience==
+
+Logs of the [[FirstBootLog | first valid boot log]]  with current buildroot and kernel  and the [[LastBootLog | last significative boot]]
+
+==Error and fix==
+
+====2016-12-03 MEDIUM: hangs on halt====
+<pre>
+[root@homer ~]# shutdown -h now
+INIT: Switching to[root@homer ~]# Stopping atd: start-stop-daemon: warning: failed to kill 780: No such process
+OK
+Stopping homerd: OK
+Stopping sshd: OK
+Stopping lighttpd: OK
+Stopping chrony: OK
+Stopping network: Killed old client process
+Internet Systems Consortium DHCP Client 4.3.5
+Copyright 2004-2016 Internet Systems Consortium.
+All rights reserved.
+For info, please visit https://www.isc.org/software/dhcp/
+
+Listening on LPF/eth0/fc:c2:3d:0a:c8:a6
+Sending on   LPF/eth0/fc:c2:3d:0a:c8:a6
+Sending on   Socket/fallback
+DHCPRELEASE on eth0 to 192.168.1.1 port 67
+cat: '/etc/resolv.conf.*': No such file or directory
+[ 2544.690000] macb f802c000.ethernet eth0: link down
+OK
+Stopping system message bus: done
+Saving random seed... done.
+Stopping irqbalance: OK
+Stopping syslog-ng daemon: OK
+[ 2545.460000] EXT4-fs (mmcblk0p2): re-mounted. Opts: (null)
+[ 2547.520000] reboot: Power down
+[ 2547.520000]
+[ 2547.520000] =====================================
+[ 2547.520000] [ BUG: halt/1147 still has locks held! ]
+[ 2547.520000] 4.4.16 #7 Not tainted
+[ 2547.520000] -------------------------------------
+[ 2547.520000] 1 lock held by halt/1147:
+[ 2547.520000]  #0:  (reboot_mutex){......}, at: [<c003ca94>] SyS_reboot+0x168/0x1e0
+[ 2547.520000]
+[ 2547.520000] stack backtrace:
+[ 2547.520000] CPU: 0 PID: 1147 Comm: halt Not tainted 4.4.16 #7
+[ 2547.520000] Hardware name: Atmel SAMA5
+[ 2547.520000] Backtrace:
+[ 2547.520000] [<c0013488>] (dump_backtrace) from [<c0013684>] (show_stack+0x18/0x1c)
+[ 2547.520000]  r6:cf9e3e68 r5:cf9e3ca4 r4:cfb4d4c0 r3:00000000
+[ 2547.520000] [<c001366c>] (show_stack) from [<c024495c>] (dump_stack+0x24/0x28)
+[ 2547.520000] [<c0244938>] (dump_stack) from [<c0049fe0>] (debug_check_no_locks_held+0xb8/0xbc)
+[ 2547.520000] [<c0049f28>] (debug_check_no_locks_held) from [<c001fa44>] (do_exit+0x578/0x93c)
+[ 2547.520000] [<c001f4cc>] (do_exit) from [<c003caa0>] (SyS_reboot+0x174/0x1e0)
+[ 2547.520000]  r7:fee1dead
+[ 2547.520000] [<c003c92c>] (SyS_reboot) from [<c000f9c0>] (ret_fast_syscall+0x0/0x1c)
+[ 2547.520000]  r7:00000058 r6:00000000 r5:00000002 r4:bed64e74
+</pre>
+
+====2016-12-03 FATAL: kernel too old====
+buildroot-2016.11 linux-4.4.16
+
+On boot
+<pre>
+FATAL: kernel too old
+Kernel panic - not syncing: Attempted to kill init! exitcode=0x00007f00
+
+CPU: 0 PID: 1 Comm: init Not tainted 4.4.16 #1
+Hardware name: Atmel SAMA5
+[<c0014acc>] (unwind_backtrace) from [<c001262c>] (show_stack+0x10/0x14)
+[<c001262c>] (show_stack) from [<c006a134>] (panic+0x88/0x208)
+[<c006a134>] (panic) from [<c001e254>] (do_exit+0x8e4/0x8ec)
+[<c001e254>] (do_exit) from [<c001f0a4>] (do_group_exit+0x3c/0xa8)
+[<c001f0a4>] (do_group_exit) from [<c001f120>] (__wake_up_parent+0x0/0x18)
+---[ end Kernel panic - not syncing: Attempted to kill init! exitcode=0x00007f00
+</pre>
+
+I have changed the kernel version after glibc was already compiled.
+'''Fix''' clean and rebuild all '''homerd''' included
+ cd /wks/buildroot-2016.11
+ make clean
+ make
+
+==Homer emulator==
+
+
+===keypanel emulator===
+
+Allow uinput  to normal user 
+ groupadd -f uinput
+ gpasswd -a daniele uinput
+ gpasswd -a daniele input
+
+Add to /etc/rc.local
+
+ chmod 660 /dev/uinput
+ chown root.uinput  /dev/uinput
+
+add new rule file 59-uinput.rules in udev.rules
+
+ root@debian64-devel:/# cd /etc/udev/rules.d
+ root@debian64-devel:/etc/udev/rules.d# ls
+ 59-uinput.rules  60-vboxadd.rules
+ root@debian64-devel:/etc/udev/rules.d# cat 59-uinput.rules
+ KERNEL=="uinput", NAME="uinput", GROUP:="uinput", MODE:="0660"
+ KERNEL=="event*", NAME="input/%k", MODE="660", GROUP="input"
+
+==Upgrade==
+It's a good idea to upgrade linux kernel and buildroot at the same time
+
 ===Buildroot upgrade===
 Example: '''Old''' buildroot-2015.11.1 '''New''' buildroot-2016.05
 
@@ -107,3 +381,334 @@ Rebuild the rootfs
 Ready to [[Main_Page#Burn_the_SDcard | Burn a new SD]]
 
 '''MEMO''' When all works fine move to a newer version of main libs and tools (kernel,glibc,gcc)
+
+===Linux kernel upgrade===
+Select the last tested kernel on Acme site [http://www.acmesystems.it/compile_linux_4_4 www.acmesystems.it]
+
+Download the kernel from [https://www.kernel.org/ www.kernel.org]
+ cd /wks/Download
+ wget https://www.kernel.org/pub/linux/kernel/v4.x/linux-4.4.16.tar.xz
+ cd /wks
+ tar xf Download/linux-4.4.16.tar.xz
+
+Download and apply the kernel patch from [http://www.acmesystems.it/compile_linux_4_4 www.acmesystems.it]
+ cd /wks/Download
+ wget https://raw.githubusercontent.com/AcmeSystems/acmepatches/master/linux-4.4.16.patch
+ cd /wks/linux-4.4.16
+ patch -p1 < ../Download/linux-4.4.16.patch
+
+Restore last backup configuration and DTS
+ cp /wks/workspace/Homer/SDBuilder/config_backups/25/linux_.config /wks/linux-4.4.16/.config
+ cp /wks/workspace/Homer/SDBuilder/config_backups/25/at91-sama5d3_acquaa5.dts /wks/linux-4.4.16/arch/arm/boot/dts/at91-sama5d3_acquaa5.dts
+
+Restore old kernel config
+ make ARCH=arm oldconfig
+
+Copy memo script from old kernel
+ cd /wks/linux-4.4.16/
+ cp /wks/linux-4.3.4/MAKE_ME /wks/linux-4.4.16/.
+ chmod 777 MAKE_ME
+
+Build DTB kernel and modules 
+ cd /wks/linux-4.4.16/
+ ./MAKE_ME
+ make ARCH=arm CROSS_COMPILE=arm-buildroot-linux-gnueabi- at91-sama5d3_acquaa5.dtb
+ make -j8 ARCH=arm CROSS_COMPILE=arm-buildroot-linux-gnueabi- zImage
+ make -j8 ARCH=arm CROSS_COMPILE=arm-buildroot-linux-gnueabi- modules
+ make modules_install INSTALL_MOD_PATH=./modules ARCH=arm
+
+===at91bootstrap upgrade===
+
+TODO
+
+==Homer==
+
+===External Links===
+
+{| class="wikitable"
+|+Links
+|-
+|Sources repository
+|[https://github.com/danieleatgithub/Homer https://github.com/danieleatgithub/Homer]
+|-
+|Schematics repository
+|[https://github.com/danieleatgithub/Hardware https://github.com/danieleatgithub/Hardware]
+|}
+
+{| class="wikitable"
+|+ Used sources
+|-
+|log4cplus
+|Logging Framework for C++
+|[https://sourceforge.net/p/log4cplus/wiki/Home/ main] [http://www.codeproject.com/Articles/15955/logging-made-easy-in-your-c-applications codeproject]
+|-
+|Observer Pattern
+|used as is
+|[http://eviltwingames.com/blog/the-observer-pattern-revisited/ http://eviltwingames.com/blog/the-observer-pattern-revisited/]
+|-
+|Task Scheduler
+|Calendar manager (revisited)
+|[http://codereview.stackexchange.com/questions/21336/c-task-scheduler http://codereview.stackexchange.com/questions/21336/c-task-scheduler]
+|}
+
+=== Linux DTS ===
+[[Pinout]]
+
+ /wks/linux-4.4.16/arch/arm/boot/dts/at91-sama5d3_acquaa5.dts
+
+=== I2C Bus 0 ===
+
+{| class="wikitable"
+!Address
+!Device
+!Description
+|-
+|0x77
+|bmp085
+|Pressure and temperature sensor on front panel
+|-
+|0x3e
+|LCD
+|Front Panel display
+|-
+|0x40
+|INA219
+|Current sensor
+|}
+ [root@homer ~]# i2cdetect 0
+ WARNING! This program can confuse your I2C bus, cause data loss and worse!
+ I will probe file /dev/i2c-0.
+ I will probe address range 0x03-0x77.
+ Continue? [Y/n]
+      0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+ 00:          -- -- -- -- -- -- -- -- -- -- -- -- --
+ 10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+ 20: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+ 30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- 3e --
+ 40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+ 50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+ 60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+ 70: -- -- -- -- -- -- -- 77
+
+ [root@homer ~]# i2cdetect 0
+ WARNING! This program can confuse your I2C bus, cause data loss and worse!
+ I will probe file /dev/i2c-0.
+ I will probe address range 0x03-0x77.
+ Continue? [Y/n]
+      0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+ 00:          -- -- -- -- -- -- -- -- -- -- -- -- --
+ 10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+ 20: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+ 30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- 3e --
+ 40: 40 -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+ 50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+ 60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+ 70: -- -- -- -- -- -- -- UU
+
+ UU Probe skipped device is used by a driver
+
+==== i2c bmp085 devtree ====
+[http://lxr.free-electrons.com/source/Documentation/devicetree/bindings/misc/bmp085.txt?v=3.14 Linux docs]
+'''Pressure must be increased of 12 mbar each 100 meters altitude.'''
+
+
+ [root@homer 0-0077]# pwd
+ /sys/class/i2c-adapter/i2c-0/0-0077
+ [root@homer i2c-0]# modprobe bmp085-i2c
+ [root@homer i2c-0]# lsmod
+ Module                  Size  Used by
+ bmp085_i2c              1122  0
+ regmap_i2c              2817  1 bmp085_i2c
+ 8021q                  16635  0
+ garp                    4895  1 8021q
+ stp                     1451  1 garp
+ mrp                     6510  1 8021q
+ llc                     3104  2 stp,garp
+ [root@homer i2c-0]# cd 0-0077/
+ [root@homer 0-0077]# ls
+ driver@  modalias  name  of_node@  oversampling  pressure0_input  subsystem@  temp0_input  uevent
+ [root@homer 0-0077]# cat pressure0_input
+ 97665
+ [root@homer 0-0077]# cat temp0_input
+ 217
+ [root@homer 0-0077]#
+
+Reading example
+
+   LOCALPA=$(echo "scale=2;$ALTITUDE/100*12" | bc)
+   P=$(cat $DEV/pressure0_input)
+   PRESSURE=$(echo "scale=2;$P/100+$LOCALPA" | bc)
+   echo "Temp=$TEMP Pressure=$PRESSURE"
+
+   [root@homer ~]# bash -x bmp085.sh
+   + modprobe bmp085_i2c
+   + ALTITUDE=305
+   + DEV=/sys/class/i2c-adapter/i2c-0/0-0077
+   ++ cat /sys/class/i2c-adapter/i2c-0/0-0077/temp0_input
+   + T=222
+   ++ bc
+   ++ echo 'scale=2;222/10'
+   + TEMP=22.20
+   ++ echo 'scale=2;305/100*12'
+   ++ bc
+   + LOCALPA=36.60
+   ++ cat /sys/class/i2c-adapter/i2c-0/0-0077/pressure0_input
+   + P=98118
+   ++ echo 'scale=2;98118/100+36.60'
+   ++ bc
+   + PRESSURE=1017.78
+   + echo 'Temp=22.20 Pressure=1017.78'
+   Temp=22.20 Pressure=1017.78
+
+==== i2c ina219 devtree ====
+[http://elixir.free-electrons.com/linux/v3.14/source/Documentation/devicetree/bindings/i2c/ina2xx.txt Linux docs]
+
+ [root@homer hwmon0]# pwd
+ /sys/class/i2c-adapter/i2c-0/0-0040/hwmon/hwmon0
+ [root@homer hwmon0]#  modprobe ina2xx
+ [root@homer hwmon0]# ls
+ curr1_input  in0_input  name      power/        shunt_resistor  uevent
+ device@      in1_input  of_node@  power1_input  subsystem@
+ [root@homer hwmon0]# ls power
+ async                 runtime_active_kids  runtime_status
+ autosuspend_delay_ms  runtime_active_time  runtime_suspended_time
+ control               runtime_enabled      runtime_usage
+
+Reading example
+
+ [root@homer ~]# ./ina219.sh
+ Rsens: 79.88 mW - .01 mV 16.60 mA (Bus Voltage 4.78 V) 
+ Current energy usage: 79.88 mW 16.60 mA 4.78 V
+
+ [root@homer ~]# bash -x ./ina219.sh
+ + modprobe ina2xx
+ + DEV=/sys/class/i2c-adapter/i2c-0/0-0040/hwmon/hwmon0
+ ++ cat /sys/class/i2c-adapter/i2c-0/0-0040/hwmon/hwmon0/curr1_input
+ + I=16550
+ ++ bc
+ ++ echo 'scale=2;16550/1000'
+ + I_RSENSE=16.55
+ ++ cat /sys/class/i2c-adapter/i2c-0/0-0040/hwmon/hwmon0/in0_input
+ + V0=17
+ ++ bc
+ ++ echo 'scale=2;17/1000'
+ + V_RSENSE=.01
+ ++ cat /sys/class/i2c-adapter/i2c-0/0-0040/hwmon/hwmon0/in1_input
+ + V1=4780
+ ++ bc
+ ++ echo 'scale=2;4780/1000'
+ + V_BUS=4.78
+ ++ cat /sys/class/i2c-adapter/i2c-0/0-0040/hwmon/hwmon0/power1_input
+ + P=81260000
+ ++ echo 'scale=2;81260000/1000000'
+ ++ bc
+ + P_RSENSE=81.26
+ + echo 'Rsens: 81.26 mW - .01 mV 16.55 mA (Bus Voltage 4.78 V) '
+ Rsens: 81.26 mW - .01 mV 16.55 mA (Bus Voltage 4.78 V)
+ + echo 'Current energy usage: 81.26 mW 16.55 mA 4.78 V'
+ Current energy usage: 81.26 mW 16.55 mA 4.78 V
+
+=== interface status ===
+
+ root@debian64-devel:/sys/class/net/eth0# cat address
+ 08:00:27:0a:58:85
+ root@debian64-devel:/sys/class/net/eth0# cat operstate
+ up
+ root@debian64-devel:/sys/class/net/eth0#
+
+=== Kernel Debugging ===
+ make ARCH=arm xconfig
+ Kernel Hacking menu
+
+ journalctl | grep lockup
+
+
+==== Detect hard and soft lockups ====
+[http://elixir.free-electrons.com/linux/latest/source/Documentation/lockup-watchdogs.txt lockup-watchdogs]
+A 'softlockup' is defined as a bug that causes the kernel to loop in
+kernel mode for more than 20 seconds (see "Implementation" below for
+details), without giving other tasks a chance to run. A 'hardlockup' is defined as a bug that causes the CPU to loop in
+kernel mode for more than 10 seconds (see "Implementation" below for
+details), without letting other interrupts have a chance to run.
+
+Example
+<pre>
+NMI watchdog: BUG: soft lockup - CPU#0 stuck for 23s! [kworker/0:1:261]
+Modules linked in: bmp085_i2c bmp085 w1_therm w1_gpio wire 8021q garp stp mrp llc
+CPU: 0 PID: 261 Comm: kworker/0:1 Not tainted 4.4.16 #5
+Hardware name: Atmel SAMA5
+Workqueue: events rtc_timer_do_work
+task: cfa50040 ti: cfaf2000 task.ti: cfaf2000
+PC is at rb_erase+0xe8/0x3b8
+LR is at 0x0
+pc : [<c01dd4d4>]    lr : [<00000000>]    psr: 600b0013
+sp : cfaf3e28  ip : 00000001  fp : cfb96e7c
+r10: cfb96e20  r9 : 00000000  r8 : cfb96de0
+r7 : 14bc130c  r6 : 8ca01a00  r5 : cfb96de0  r4 : cfb96e20
+r3 : 00000000  r2 : 00000000  r1 : cfb96de0  r0 : cfb96e20
+Flags: nZCv  IRQs on  FIQs on  Mode SVC_32  ISA ARM  Segment none
+Control: 10c53c7d  Table: 2f0dc059  DAC: 00000051
+CPU: 0 PID: 261 Comm: kworker/0:1 Not tainted 4.4.16 #5
+Hardware name: Atmel SAMA5
+Workqueue: events rtc_timer_do_work
+[<c0014acc>] (unwind_backtrace) from [<c001262c>] (show_stack+0x10/0x14)
+[<c001262c>] (show_stack) from [<c0068448>] (watchdog_timer_fn+0x168/0x19c)
+[<c0068448>] (watchdog_timer_fn) from [<c004ddc4>] (hrtimer_run_queues+0x118/0x19c)
+[<c004ddc4>] (hrtimer_run_queues) from [<c004d560>] (update_process_times+0x28/0x64)
+[<c004d560>] (update_process_times) from [<c0058ebc>] (tick_handle_periodic+0x14/0x70)
+[<c0058ebc>] (tick_handle_periodic) from [<c036a664>] (ch2_irq+0x20/0x28)
+[<c036a664>] (ch2_irq) from [<c0044fe4>] (handle_irq_event_percpu+0x88/0x14c)
+[<c0044fe4>] (handle_irq_event_percpu) from [<c00450d0>] (handle_irq_event+0x28/0x3c)
+[<c00450d0>] (handle_irq_event) from [<c004793c>] (handle_fasteoi_irq+0xa0/0x16c)
+[<c004793c>] (handle_fasteoi_irq) from [<c00447e0>] (generic_handle_irq+0x24/0x34)
+[<c00447e0>] (generic_handle_irq) from [<c0044a0c>] (__handle_domain_irq+0x54/0xa8)
+[<c0044a0c>] (__handle_domain_irq) from [<c0013094>] (__irq_svc+0x54/0x70)
+[<c0013094>] (__irq_svc) from [<c01dd4d4>] (rb_erase+0xe8/0x3b8)
+[<c01dd4d4>] (rb_erase) from [<c01dea84>] (timerqueue_del+0x30/0x84)
+[<c01dea84>] (timerqueue_del) from [<c0324ac0>] (rtc_timer_do_work+0x7c/0x1a4)
+[<c0324ac0>] (rtc_timer_do_work) from [<c002f0a8>] (process_one_work+0xfc/0x31c)
+[<c002f0a8>] (process_one_work) from [<c002f328>] (worker_thread+0x60/0x484)
+[<c002f328>] (worker_thread) from [<c0034150>] (kthread+0xd4/0xec)
+[<c0034150>] (kthread) from [<c000f498>] (ret_from_fork+0x14/0x3c)
+</pre>
+
+==Eclipse C++11 Git Notes (it)==
+
+ [[C++Notes]]
+ [[Eclipse Tricks]]
+ [[Git Tricks]]
+
+{| class="wikitable"
+|+Links
+|-
+|[http://en.cppreference.com/w/ http://en.cppreference.com/w/]
+|C++ reference
+|wiki c++ 
+|-
+|[http://www.boost.org/ http://www.boost.org/]
+|boost
+|C++ library (most already in C++11)
+|}
+
+==Wiki==
+
+wiki setting in
+ root@debian64-devel:/wks# ls -l /etc/mediawiki/LocalSettings.php
+ -rw-r--r-- 1 root root 5274 mar 25  2016 /etc/mediawiki/LocalSettings.php
+ root@debian64-devel:/wks# ls -l /var/lib/mediawiki/LocalSettings.php
+ lrwxrwxrwx 1 root root 32 apr  6  2015 /var/lib/mediawiki/LocalSettings.php -> /etc/mediawiki/LocalSettings.php
+
+
+{| class="wikitable"
+|-
+|[https://en.wikipedia.org/wiki/Help:Wiki_markup markup]
+|-
+|[https://www.mediawiki.org/wiki/Extension:SyntaxHighlight SyntaxHighlight]
+|-
+|[https://www.mediawiki.org/wiki/Manual:Configuring_file_uploads upload]
+|}
+
+== Kicad ==
+=== Per stampare ===
+Tracciatore, PCB esce il ps poi con okular apro il PS e stampo un pdf che trovo in HOME->PDF
+
