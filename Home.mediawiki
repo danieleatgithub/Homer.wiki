@@ -172,7 +172,7 @@ Logs of the [[FirstBootLog | first valid boot log]]  with current buildroot and 
 
 ==Error and fix==
 
-====2016-12-03 MEDIUM: hangs on halt====
+====2017-06-10 MEDIUM: hangs on halt====
 <pre>
 [root@homer ~]# shutdown -h now
 INIT: Switching to[root@homer ~]# Stopping atd: start-stop-daemon: warning: failed to kill 780: No such process
@@ -711,4 +711,3 @@ wiki setting in
 == Kicad ==
 === Per stampare ===
 Tracciatore, PCB esce il ps poi con okular apro il PS e stampo un pdf che trovo in HOME->PDF
-
