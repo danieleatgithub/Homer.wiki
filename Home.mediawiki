@@ -170,82 +170,6 @@ SDscripts
 
 Logs of the [[FirstBootLog | first valid boot log]]  with current buildroot and kernel  and the [[LastBootLog | last significative boot]]
 
-==Error and fix==
-
-====2017-06-10 MEDIUM: hangs on halt====
-<pre>
-[root@homer ~]# shutdown -h now
-INIT: Switching to[root@homer ~]# Stopping atd: start-stop-daemon: warning: failed to kill 780: No such process
-OK
-Stopping homerd: OK
-Stopping sshd: OK
-Stopping lighttpd: OK
-Stopping chrony: OK
-Stopping network: Killed old client process
-Internet Systems Consortium DHCP Client 4.3.5
-Copyright 2004-2016 Internet Systems Consortium.
-All rights reserved.
-For info, please visit https://www.isc.org/software/dhcp/
-
-Listening on LPF/eth0/fc:c2:3d:0a:c8:a6
-Sending on   LPF/eth0/fc:c2:3d:0a:c8:a6
-Sending on   Socket/fallback
-DHCPRELEASE on eth0 to 192.168.1.1 port 67
-cat: '/etc/resolv.conf.*': No such file or directory
-[ 2544.690000] macb f802c000.ethernet eth0: link down
-OK
-Stopping system message bus: done
-Saving random seed... done.
-Stopping irqbalance: OK
-Stopping syslog-ng daemon: OK
-[ 2545.460000] EXT4-fs (mmcblk0p2): re-mounted. Opts: (null)
-[ 2547.520000] reboot: Power down
-[ 2547.520000]
-[ 2547.520000] =====================================
-[ 2547.520000] [ BUG: halt/1147 still has locks held! ]
-[ 2547.520000] 4.4.16 #7 Not tainted
-[ 2547.520000] -------------------------------------
-[ 2547.520000] 1 lock held by halt/1147:
-[ 2547.520000]  #0:  (reboot_mutex){......}, at: [<c003ca94>] SyS_reboot+0x168/0x1e0
-[ 2547.520000]
-[ 2547.520000] stack backtrace:
-[ 2547.520000] CPU: 0 PID: 1147 Comm: halt Not tainted 4.4.16 #7
-[ 2547.520000] Hardware name: Atmel SAMA5
-[ 2547.520000] Backtrace:
-[ 2547.520000] [<c0013488>] (dump_backtrace) from [<c0013684>] (show_stack+0x18/0x1c)
-[ 2547.520000]  r6:cf9e3e68 r5:cf9e3ca4 r4:cfb4d4c0 r3:00000000
-[ 2547.520000] [<c001366c>] (show_stack) from [<c024495c>] (dump_stack+0x24/0x28)
-[ 2547.520000] [<c0244938>] (dump_stack) from [<c0049fe0>] (debug_check_no_locks_held+0xb8/0xbc)
-[ 2547.520000] [<c0049f28>] (debug_check_no_locks_held) from [<c001fa44>] (do_exit+0x578/0x93c)
-[ 2547.520000] [<c001f4cc>] (do_exit) from [<c003caa0>] (SyS_reboot+0x174/0x1e0)
-[ 2547.520000]  r7:fee1dead
-[ 2547.520000] [<c003c92c>] (SyS_reboot) from [<c000f9c0>] (ret_fast_syscall+0x0/0x1c)
-[ 2547.520000]  r7:00000058 r6:00000000 r5:00000002 r4:bed64e74
-</pre>
-
-====2016-12-03 FATAL: kernel too old====
-buildroot-2016.11 linux-4.4.16
-
-On boot
-<pre>
-FATAL: kernel too old
-Kernel panic - not syncing: Attempted to kill init! exitcode=0x00007f00
-
-CPU: 0 PID: 1 Comm: init Not tainted 4.4.16 #1
-Hardware name: Atmel SAMA5
-[<c0014acc>] (unwind_backtrace) from [<c001262c>] (show_stack+0x10/0x14)
-[<c001262c>] (show_stack) from [<c006a134>] (panic+0x88/0x208)
-[<c006a134>] (panic) from [<c001e254>] (do_exit+0x8e4/0x8ec)
-[<c001e254>] (do_exit) from [<c001f0a4>] (do_group_exit+0x3c/0xa8)
-[<c001f0a4>] (do_group_exit) from [<c001f120>] (__wake_up_parent+0x0/0x18)
----[ end Kernel panic - not syncing: Attempted to kill init! exitcode=0x00007f00
-</pre>
-
-I have changed the kernel version after glibc was already compiled.
-'''Fix''' clean and rebuild all '''homerd''' included
- cd /wks/buildroot-2016.11
- make clean
- make
 
 ==Homer emulator==
 
@@ -671,6 +595,83 @@ Workqueue: events rtc_timer_do_work
 [<c002f328>] (worker_thread) from [<c0034150>] (kthread+0xd4/0xec)
 [<c0034150>] (kthread) from [<c000f498>] (ret_from_fork+0x14/0x3c)
 </pre>
+
+==Error and fix==
+
+==== OPEN 2017-06-10 MEDIUM: hangs on halt====
+<pre>
+[root@homer ~]# shutdown -h now
+INIT: Switching to[root@homer ~]# Stopping atd: start-stop-daemon: warning: failed to kill 780: No such process
+OK
+Stopping homerd: OK
+Stopping sshd: OK
+Stopping lighttpd: OK
+Stopping chrony: OK
+Stopping network: Killed old client process
+Internet Systems Consortium DHCP Client 4.3.5
+Copyright 2004-2016 Internet Systems Consortium.
+All rights reserved.
+For info, please visit https://www.isc.org/software/dhcp/
+
+Listening on LPF/eth0/fc:c2:3d:0a:c8:a6
+Sending on   LPF/eth0/fc:c2:3d:0a:c8:a6
+Sending on   Socket/fallback
+DHCPRELEASE on eth0 to 192.168.1.1 port 67
+cat: '/etc/resolv.conf.*': No such file or directory
+[ 2544.690000] macb f802c000.ethernet eth0: link down
+OK
+Stopping system message bus: done
+Saving random seed... done.
+Stopping irqbalance: OK
+Stopping syslog-ng daemon: OK
+[ 2545.460000] EXT4-fs (mmcblk0p2): re-mounted. Opts: (null)
+[ 2547.520000] reboot: Power down
+[ 2547.520000]
+[ 2547.520000] =====================================
+[ 2547.520000] [ BUG: halt/1147 still has locks held! ]
+[ 2547.520000] 4.4.16 #7 Not tainted
+[ 2547.520000] -------------------------------------
+[ 2547.520000] 1 lock held by halt/1147:
+[ 2547.520000]  #0:  (reboot_mutex){......}, at: [<c003ca94>] SyS_reboot+0x168/0x1e0
+[ 2547.520000]
+[ 2547.520000] stack backtrace:
+[ 2547.520000] CPU: 0 PID: 1147 Comm: halt Not tainted 4.4.16 #7
+[ 2547.520000] Hardware name: Atmel SAMA5
+[ 2547.520000] Backtrace:
+[ 2547.520000] [<c0013488>] (dump_backtrace) from [<c0013684>] (show_stack+0x18/0x1c)
+[ 2547.520000]  r6:cf9e3e68 r5:cf9e3ca4 r4:cfb4d4c0 r3:00000000
+[ 2547.520000] [<c001366c>] (show_stack) from [<c024495c>] (dump_stack+0x24/0x28)
+[ 2547.520000] [<c0244938>] (dump_stack) from [<c0049fe0>] (debug_check_no_locks_held+0xb8/0xbc)
+[ 2547.520000] [<c0049f28>] (debug_check_no_locks_held) from [<c001fa44>] (do_exit+0x578/0x93c)
+[ 2547.520000] [<c001f4cc>] (do_exit) from [<c003caa0>] (SyS_reboot+0x174/0x1e0)
+[ 2547.520000]  r7:fee1dead
+[ 2547.520000] [<c003c92c>] (SyS_reboot) from [<c000f9c0>] (ret_fast_syscall+0x0/0x1c)
+[ 2547.520000]  r7:00000058 r6:00000000 r5:00000002 r4:bed64e74
+</pre>
+
+==== CLOSED 2016-12-03 FATAL: kernel too old====
+buildroot-2016.11 linux-4.4.16
+
+On boot
+<pre>
+FATAL: kernel too old
+Kernel panic - not syncing: Attempted to kill init! exitcode=0x00007f00
+
+CPU: 0 PID: 1 Comm: init Not tainted 4.4.16 #1
+Hardware name: Atmel SAMA5
+[<c0014acc>] (unwind_backtrace) from [<c001262c>] (show_stack+0x10/0x14)
+[<c001262c>] (show_stack) from [<c006a134>] (panic+0x88/0x208)
+[<c006a134>] (panic) from [<c001e254>] (do_exit+0x8e4/0x8ec)
+[<c001e254>] (do_exit) from [<c001f0a4>] (do_group_exit+0x3c/0xa8)
+[<c001f0a4>] (do_group_exit) from [<c001f120>] (__wake_up_parent+0x0/0x18)
+---[ end Kernel panic - not syncing: Attempted to kill init! exitcode=0x00007f00
+</pre>
+
+I have changed the kernel version after glibc was already compiled.
+'''Fix''' clean and rebuild all '''homerd''' included
+ cd /wks/buildroot-2016.11
+ make clean
+ make
 
 ==Eclipse C++11 Git Notes (it)==
 
