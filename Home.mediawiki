@@ -4,6 +4,15 @@ Homer is my experimental 'Smart Home Box'
 
 
 ==Backlog==
+=== memo ===
+* use led for display light and remove led from dts
+
+=== Architecturals Menhir ===
+* C++ homerd deamon is the only one process that lives 365/24 Django and other processes will be started on demand
+* sqlite sensor DB MUSTreadonly for all except homerd
+* homerd MUST be optimized for power consumption
+
+=== Items ===
 {| class="wikitable"
 !Item
 !Package
@@ -14,122 +23,122 @@ Homer is my experimental 'Smart Home Box'
 |-
 |Refactoring
 |Development
-|{{completato}}
-|{{fatto}}
-|{{fatto}}
-|Add licence disclaimer
-|-
-|Refactoring
-|Development
-|{{completato}}
-|{{fatto}}
-|{{fatto}}
-|Class split
-|-
-|Refactoring
-|Development
-|{{incorso}}
+|ONGOING
 |Y
 |Y
 |const refactor
 |-
 |Refactoring
 |Development
-|{{incorso}}
+|ONGOING
 |Y
 |Y
 |Code comment
 |-
 |Refactoring
 |Development
-|{{incoda}}
+|QUEUED
 |Y
 |Y
 |Code reduction
 |-
 |Sensor Refactoring
 |Development
-|{{incoda}}
+|QUEUED
 |Y
 |Y
 |Factory pattern for creation
 |-
-|Sensor Refactoring
-|Development
-|{{completato}}
-|{{fatto}}
-|{{fatto}}
-|Decorator pattern in menuAble per le diverse rappresentazioni dei sensori, per menu, per log csv ecc....
-|-
-|ina219 and new power
-|Hardware
-|{{fatto}}
-|Y
-|N
-|Add current sensor and remove 3.3 power line
-|-
-|RTC
-|Hardware
-|{{fatto}}
-|Y
-|N
-|Enable RTC and add external battery
-|-
-|Power Supply
-|Hardware
-|{{fatto}}
-|Y
-|N
-|Embedded power supply
-|-
-|Add ina219 sensor
-|Development
-|{{fatto}}
-|Y
-|Y
-|Add devel for new sensor
-|-
 |SD Burner
 |Development
-|{{incoda}}
+|QUEUED
 |Y
 |N
 |Burn an iso for remote burner according to geometry
 |-
-|Sensor monitor
-|Development
-|{{completato}}
-|{{fatto}}
-|{{fatto}}
-|Collect and log in csv temp and pressure sensor.
-|-
 |SW update
 |swupdate
-|{{incoda}}
+|QUEUED
 |Y
 |N
 |http://sbabic.github.io/swupdate/ Update with a new image from buildroot
 |-
 |Database
-|sqlite3
-|{{incoda}}
+|sqlite3 DB for sensor and events
+|QUEUED
 |Y
 |Y
 |https://sqlite.org/
 |-
 |WEB interface
-|django
-|{{incoda}}
+|django welcome page
+|QUEUED
 |Y
 |Y
 |https://www.djangoproject.com/ (homepage like tutorial)
 |-
 |System sensor
 |Development
-|{{incoda}}
+|QUEUED
 |Y
 |Y
 |Add event for sysinfo to monitor system and after transform sysinfo in a sensor [http://www.mjmwired.net/kernel/Documentation/filesystems/proc.txt#1212 link] [http://blog.monitorscout.com/2014/06/26/accurate-cpu-usage-measurement-on-linux/ link] [https://web.archive.org/web/20160514005810/http://blog.monitorscout.com/2014/06/26/accurate-cpu-usage-measurement-on-linux link]
+|-
+|Refactoring
+|Development
+|DONE
+|DONE
+|DONE
+|Add licence disclaimer
+|-
+|Refactoring
+|Development
+|DONE
+|DONE
+|DONE
+|Class split
+|-
+|Sensor monitor
+|Development
+|DONE
+|DONE
+|DONE
+|Collect and log in csv temp and pressure sensor.
+|-
+|Sensor Refactoring
+|Development
+|DONE
+|DONE
+|DONE
+|Decorator pattern in menuAble different sensor view ... menu, log csv, etc....
+|-
+|ina219 and new power
+|Hardware
+|DONE
+|DONE
+|N
+|Add current sensor and remove 3.3 power line
+|-
+|RTC
+|Hardware
+|DONE
+|DONE
+|N
+|Enable RTC and add external battery
+|-
+|Power Supply
+|Hardware
+|DONE
+|DONE
+|N
+|Embedded power supply
+|-
+|Add ina219 sensor
+|Development
+|DONE
+|DONE
+|DONE
+|Add devel for new sensor
 |}
 
 ==Development Enviroment==
@@ -155,8 +164,8 @@ local library compiled for emulation and test are installed in /wks/local/ and a
 
 ===Burn the SDcard===
 All scripts are in SDBuilder eclipse project. Go into the folder
-
- cd /wks/workspace/Homer/SDBuilder
+<pre>
+cd /wks/workspace/Homer/SDBuilder
 
 BURN.sh
 config_backups
@@ -165,11 +174,359 @@ README
 RESTORE.sh
 SAVE.sh
 SDscripts
+</pre>
+
+===Basic BUILD & BURN ===
+
+<pre>
+daniele@debian64-devel:~$ ls -l
+totale 508
+lrwxrwxrwx 1 daniele daniele     23 giu 10 09:03 buildroot -> /wks/buildroot-2016.11/
+lrwxrwxrwx 1 daniele daniele     21 giu  8 18:58 Homer -> /wks/workspace/Homer/
+lrwxrwxrwx 1 daniele daniele     18 giu 16 21:24 linux -> /wks/linux-4.4.16/
+
+daniele@debian64-devel:~/linux$ ./MAKE_ME
+make ARCH=arm CROSS_COMPILE=arm-buildroot-linux-gnueabi-   at91-sama5d3_acquaa5_defconfig
+make ARCH=arm menuconfig  __Or__  make ARCH=arm xconfig
+=========================================================================
+=========================================================================
+=========================================================================
+make ARCH=arm CROSS_COMPILE=arm-buildroot-linux-gnueabi- at91-sama5d3_acquaa5.dtb
+make -j8 ARCH=arm CROSS_COMPILE=arm-buildroot-linux-gnueabi- zImage
+make -j8 ARCH=arm CROSS_COMPILE=arm-buildroot-linux-gnueabi- modules
+make modules_install INSTALL_MOD_PATH=./modules ARCH=arm
+
+
+daniele@debian64-devel:~/linux$ make ARCH=arm CROSS_COMPILE=arm-buildroot-linux-gnueabi- at91-sama5d3_acquaa5.dtb
+make[1]: "arch/arm/boot/dts/at91-sama5d3_acquaa5.dtb" è aggiornato.
+
+daniele@debian64-devel:~/linux$ make -j8 ARCH=arm CROSS_COMPILE=arm-buildroot-linux-gnueabi- zImage
+  CHK     include/config/kernel.release
+  ...
+  Kernel: arch/arm/boot/zImage is ready
+  
+daniele@debian64-devel:~/linux$ make modules_install INSTALL_MOD_PATH=./modules ARCH=arm
+  INSTALL arch/arm/crypto/sha1-arm.ko
+  INSTALL crypto/af_alg.ko
+  ...
+  INSTALL net/llc/llc.ko
+  DEPMOD  4.4.16
+  
+daniele@debian64-devel:~/linux$ ls -l
+totale 25476
+drwxr-xr-x+  33 daniele daniele     4096 lug 27  2016 arch
+drwxrwxr-x+   3 daniele daniele     4096 giu  6 19:00 block
+lrwxrwxrwx    1 daniele daniele       23 mag  7 09:15 buildroot -> /wks/buildroot-2016.11/
+
+daniele@debian64-devel:~/linux$ cd buildroot
+daniele@debian64-devel:~/linux/buildroot$ ls -l
+totale 604
+drwxrwxr-x+    2 daniele daniele   4096 nov 30  2016 arch
+drwxr-xr-x+   45 daniele daniele   4096 nov 30  2016 board
+drwxr-xr-x+   20 daniele daniele   4096 nov 30  2016 boot
+drwxr-xr-x+    3 daniele daniele   4096 nov 30  2016 build
+lrwxrwxrwx     1 daniele daniele     30 mag  6 18:58 burn -> /wks/workspace/Homer/SDBuilder
+
+daniele@debian64-devel:~/linux/buildroot$ make
+>>>   Finalizing target directory
+....
+/wks/buildroot-2016.11/output/host/usr/bin/fakeroot -- /wks/buildroot-2016.11/output/build/_fakeroot.fs
+rootdir=/wks/buildroot-2016.11/output/target
+table='/wks/buildroot-2016.11/output/build/_device_table.txt'
+/usr/bin/install -m 0644 support/misc/target-dir-warning.txt /wks/buildroot-2016.11/output/target/THIS_IS_NOT_YOUR_ROOT_FILESYSTEM
+daniele@debian64-devel:~/linux/buildroot$
+
+daniele@debian64-devel:~/linux/buildroot$ cd burn
+daniele@debian64-devel:~/linux/buildroot/burn$ ls
+BURN.sh  config_backups  enviroment.sh  README  RESTORE.sh  SAVE.sh  SDscripts
+
+daniele@debian64-devel:~/linux/buildroot/burn$ ./BURN.sh
+logs in http://debian-devel/logs/burn.log
+[sudo] password for daniele: Make FS Umount and clean partition ...Done
+Make FS - Start formatting
+SD formatting prepare layout ... 16 GB Done
+SD formatting umount partitions ...Done
+SD formatting clean boot partition  ...Done
+SD formatting create partition ...Done
+SD formatting mkdosfs boot fs  ...Done
+SD formatting mkfs.ext4 root fs  ...Done
+SD formatting mkdosfs data fs  ...Done
+SD formatting make swap fs  ...Done
+SD Ready
+Make FS - Formatting completed
+Make FS - mount partition ...Done
+Make FS - write bootloader at91 ...Done
+Make FS - Prepare for booting directly to linux ...Done
+Make FS - copy linux kernel ...Done
+Make FS - write root filesystem ...Done
+Make FS - copy fstab ...Done
+Make FS - ----- Root Home -----
+bmp085.sh  debug  ina219.sh  key_rawtest.sh  lcd_hello.sh  lcd_light.sh  lcd_reset.sh
+Make FS - ---------------------
+Make FS - Unmounting FS ...Make FS - Done
+====================================
+====================================
+You can remove SD card ... Good Luck
+====================================
+====================================
+daniele@debian64-devel:~/linux/buildroot/burn$
+
+
+</pre>
 
 ==Boot experience==
 
 Logs of the [[FirstBootLog | first valid boot log]]  with current buildroot and kernel  and the [[LastBootLog | last significative boot]]
 
+ RomBOOT
+ 
+ 
+ AT91Bootstrap 3.7-00029-ge79aea3 (lun 11 lug 2016, 20.24.41, CEST)
+ 
+ SD/MMC: Image: Read file zImage to 0x22000000
+ Cmd: 0x1 Response Time-out
+ SD: Card Capacity: High or Extended
+ SD: Specification Version 3.0X
+ SD/MMC: dt blob: Read file at91-sama5d3_acqua.dtb to 0x21000000
+ Cmd: 0x1 Response Time-out
+ SD: Card Capacity: High or Extended
+ SD: Specification Version 3.0X
+ 
+ Booting zImage ......
+ zImage magic: 0x16f2818 is found
+ 
+ Using device tree in place at 0x21000000
+ 
+ Starting linux kernel ..., machid: 0xffffffff
+ 
+ [    0.000000] Booting Linux on physical CPU 0x0
+ [    0.000000] Linux version 4.4.16 (daniele@debian64-devel) (gcc version 4.9.4 (Buildroot 2016.11) ) #8 Fri Jun 16 17:59:32 CEST 2017
+ [    0.000000] CPU: ARMv7 Processor [410fc051] revision 1 (ARMv7), cr=10c53c7d
+ [    0.000000] CPU: PIPT / VIPT nonaliasing data cache, VIPT aliasing instruction cache
+ [    0.000000] Machine model: Acqua A5 SoM
+ [    0.000000] Memory policy: Data cache writeback
+ [    0.000000] CPU: All CPU(s) started in SVC mode.
+ [    0.000000] Built 1 zonelists in Zone order, mobility grouping on.  Total pages: 65024
+ [    0.000000] Kernel command line: console=ttyS0,115200 root=/dev/mmcblk0p2 rw rootwait
+ [    0.000000] PID hash table entries: 1024 (order: 0, 4096 bytes)
+ [    0.000000] Dentry cache hash table entries: 32768 (order: 5, 131072 bytes)
+ [    0.000000] Inode-cache hash table entries: 16384 (order: 4, 65536 bytes)
+ [    0.000000] Memory: 245836K/262144K available (5403K kernel code, 369K rwdata, 1852K rodata, 312K init, 5878K bss, 16308K reserved, 0K cma-reserved)
+ [    0.000000] Virtual kernel memory layout:
+ [    0.000000]     vector  : 0xffff0000 - 0xffff1000   (   4 kB)
+ [    0.000000]     fixmap  : 0xffc00000 - 0xfff00000   (3072 kB)
+ [    0.000000]     vmalloc : 0xd0800000 - 0xff800000   ( 752 MB)
+ [    0.000000]     lowmem  : 0xc0000000 - 0xd0000000   ( 256 MB)
+ [    0.000000]     modules : 0xbf000000 - 0xc0000000   (  16 MB)
+ [    0.000000]       .text : 0xc0008000 - 0xc071dfec   (7256 kB)
+ [    0.000000]       .init : 0xc071e000 - 0xc076c000   ( 312 kB)
+ [    0.000000]       .data : 0xc076c000 - 0xc07c87f8   ( 370 kB)
+ [    0.000000]        .bss : 0xc07c87f8 - 0xc0d86070   (5879 kB)
+ [    0.000000] NR_IRQS:16 nr_irqs:16 16
+ [    0.000000] Main crystal frequency not set, using approximate value
+ [    0.000000] clocksource: pit: mask: 0xfffffff max_cycles: 0xfffffff, max_idle_ns: 14480172490 ns
+ [    0.000000] sched_clock: 32 bits at 100 Hz, resolution 10000000ns, wraps every 21474836475000000ns
+ [    0.000000] Console: colour dummy device 80x30
+ [    0.000000] Lock dependency validator: Copyright (c) 2006 Red Hat, Inc., Ingo Molnar
+ [    0.000000] ... MAX_LOCKDEP_SUBCLASSES:  8
+ [    0.000000] ... MAX_LOCK_DEPTH:          48
+ [    0.000000] ... MAX_LOCKDEP_KEYS:        8191
+ [    0.000000] ... CLASSHASH_SIZE:          4096
+ [    0.000000] ... MAX_LOCKDEP_ENTRIES:     32768
+ [    0.000000] ... MAX_LOCKDEP_CHAINS:      65536
+ [    0.000000] ... CHAINHASH_SIZE:          32768
+ [    0.000000]  memory used by lock dependency info: 5151 kB
+ [    0.000000]  per task-struct memory footprint: 1536 bytes
+ [    0.050000] Calibrating delay loop... 348.97 BogoMIPS (lpj=1744896)
+ [    0.050000] pid_max: default: 32768 minimum: 301
+ [    0.050000] Mount-cache hash table entries: 1024 (order: 0, 4096 bytes)
+ [    0.050000] Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes)
+ [    0.050000] CPU: Testing write buffer coherency: ok
+ [    0.050000] Setting up static identity map for 0x20008200 - 0x20008258
+ [    0.060000] devtmpfs: initialized
+ [    0.100000] VFP support v0.3: implementor 41 architecture 2 part 30 variant 5 rev 1
+ [    0.100000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+ [    0.100000] pinctrl core: initialized pinctrl subsystem
+ [    0.110000] NET: Registered protocol family 16
+ [    0.110000] DMA: preallocated 256 KiB pool for atomic coherent allocations
+ [    0.120000] AT91: Detected SoC family: sama5d3
+ [    0.120000] AT91: Detected SoC: sama5d31, revision 2
+ [    0.160000] No ATAGs?
+ [    0.160000] gpio-at91 fffff200.gpio: at address d0856200
+ [    0.160000] gpio-at91 fffff400.gpio: at address d0858400
+ [    0.170000] gpio-at91 fffff600.gpio: at address d085a600
+ [    0.170000] gpio-at91 fffff800.gpio: at address d085c800
+ [    0.170000] gpio-at91 fffffa00.gpio: at address d085ea00
+ [    0.180000] pinctrl-at91 ahb:apb:pinctrl@fffff200: initialized AT91 pinctrl driver
+ [    0.180000] clocksource: tcb_clksrc: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 115841380325 ns
+ [    1.480000] at_hdmac ffffe600.dma-controller: Atmel AHB DMA Controller ( cpy set slave sg-cpy ), 8 channels
+ [    1.480000] at_hdmac ffffe800.dma-controller: Atmel AHB DMA Controller ( cpy set slave sg-cpy ), 8 channels
+ [    1.490000] SCSI subsystem initialized
+ [    1.490000] usbcore: registered new interface driver usbfs
+ [    1.490000] usbcore: registered new interface driver hub
+ [    1.490000] usbcore: registered new device driver usb
+ [    1.490000] at91_i2c f0014000.i2c: using dma0chan0 (tx) and dma0chan1 (rx) for DMA transfers
+ [    1.500000] at91_i2c f0014000.i2c: AT91 i2c bus driver (hw version: 0x402).
+ [    1.500000] i2c-gpio ahb:apb:i2c3@: using pins 129 (SDA) and 130 (SCL)
+ [    1.500000] Linux video capture interface: v2.00
+ [    1.500000] Advanced Linux Sound Architecture Driver Initialized.
+ [    1.500000] clocksource: Switched to clocksource tcb_clksrc
+ [    1.780000] NET: Registered protocol family 2
+ [    1.780000] TCP established hash table entries: 2048 (order: 1, 8192 bytes)
+ [    1.780000] TCP bind hash table entries: 2048 (order: 4, 73728 bytes)
+ [    1.790000] TCP: Hash tables configured (established 2048 bind 2048)
+ [    1.790000] UDP hash table entries: 256 (order: 2, 20480 bytes)
+ [    1.790000] UDP-Lite hash table entries: 256 (order: 2, 20480 bytes)
+ [    1.790000] NET: Registered protocol family 1
+ [    1.790000] RPC: Registered named UNIX socket transport module.
+ [    1.790000] RPC: Registere] f0serial: ttyS1 at MMIO 0xf001c000 (irq = 28, base_baud = 4124736) is a ATMEL_SERIAL
+ [    1.850000] f0024000.serial: ttyS5 at MMIO 0xf0024000 (irq = 29, base_baud = 4124736) is a ATMEL_SERIAL
+ [    1.850000] ffffee00.serial: ttyS0 at MMIO 0xffffee00 (irq = 36, base_baud = 8249472) is a ATMEL_SERIAL
+ [    2.340000] console [ttyS0] enabled
+ [    2.350000] [drm] Initialized drm 1.1.0 20060810
+ [    2.380000] brd: module loaded
+ [    2.430000] loop: module loaded
+ [    2.440000] atmel_nand_nfc 70000000.nfc: NFC is probed.
+ [    2.440000] atmel_nand 60000000.nand: Use On Flash BBT
+ [    2.450000] atmel_nand 60000000.nand: Using dma0chan2 for DMA transfers.
+ [    2.460000] nand: device found, Manufacturer ID: 0x2c, Chip ID: 0xda
+ [    2.470000] nand: Micron MT29F2G08ABAEAWP
+ [    2.470000] nand: 256 MiB, SLC, erase size: 128 KiB, page size: 2048, OOB size: 64
+ [    2.480000] atmel_nand 60000000.nand: minimum ECC: 4 bits in 512 bytes
+ [    2.490000] atmel_nand 60000000.nand: Initialize PMECC params, cap: 4, sector: 512
+ [    2.500000] atmel_nand 60000000.nand: Using NFC Sram read
+ [    2.500000] Bad block table found at page 131008, versi[    2.510000] 6 ofpart partitions found on MTD device atmel_nand
+ [    2.520000] Creating 6 MTD partitions on "atmel_nand":
+ [    2.530000] 0x000000000000-0x000000   2.57000000180000-0x000000200000 : "device tree"
+ [    2.580000] 0x000000200000-0x000000800000 : "kernel"
+ [    2.590000] 0x000000800000-0x000010000000 : "rootfs"
+ [    2.610000] macb f802c000.ethernet: invalid hw address, using random
+ [    2.620000] libphy: MACB_mii_bus: probed
+ [    2.720000] macb f802c000.ethernet eth0: Cadence MACB rev 0x0001010c at 0xf802c000 irq 42 (be:2d:68:4e:97:3a)
+ [    2.730000] macb f802c000.ethernet eth0: attached PHY driver [Generic PHY] (mii_bus:phy_addr=f802c000.etherne:01, irq=-1)
+ [    2.740000] ehci_hcd: USB 2.0 'Enhanced' Host Controller (EHCI) Driver
+ [    2.740000] ehci-atmel: EHCI Atmel driver
+ [    2.750000] atmel-ehci 700000.ehci: EHCI Host Controller
+ [    2.760000] atmel-ehci 700000.ehci: new USB bus registered, assigned bus number 1
+ [    2.770000] atmel-ehci 700000.ehci: irq 43, io mem 0x00700000
+ [    2.790000] atmel-ehci 700000.ehci: USB 2.0 started, EHCI 1.00
+ [    2.790000] usb usb1: New USB device found, idVendor=1d6b, idProduct=0002
+ [    2.800000] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+ [    2.810000] usb usb1: Product: EHCI Host Controller
+ [    2.810000] usb usb1: Manufacturer: Linux 4.4.16 ehci_hcd
+ [    2.820000] usb usb1: SerialNumber: 700000.ehci
+ [    2.830000] hub 1-0:1.0: USB hub found
+ [    2.830000] hub 1-0:1.0: 3 ports detected
+ [    2.840000] ohci_hcd: USB 1.1 'Open' Host Controller (OHCI) Driver
+ [    2.850000] ohci-atmel: OHCI Atmel driver
+ [    2.850000] at91_ohci 600000.ohci: USB Host Controller
+ [    2.860000] at91_ohci 600000.ohci: new USB bus registered, assigned bus number 2
+ [    2.860000] at91_ohci 600000.ohci: irq 43, io mem 0x00600000
+ [    2.930000] usb usb2: New USB device found, idVendor=1d6b, idProduct=0001
+ [    2.940000] usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+ [    2.940000] usb usb2: Product: USB Host Controller
+ [    2.950000] usb usb2: Manufacturer: Linux 4.4.16 ohci_hcd
+ [    2.950000] usb usb2: SerialNumber: at91
+ [    2.960000] hub 2-0:1.0: USB hub found
+ [    2.970000] hub 2-0:1.0: 3 ports detected
+ [    2.980000] usbcore: registered new interface driver cdc_acm
+ [    2.980000] cdc_acm: USB Abstract Control Model driver for USB modems and ISDN adapters
+ [    2.990000] usbcore: registered new interface driver usb-storage
+ [    3.000000] usbcore: registered new interface driver usbserial
+ [    3.000000] usbcore: registered new interface driver usbserial_generic
+ [    3.010000] usbserial: USB Serial support registered for generic
+ [    3.020000] usbcore: registered new interface driver ftdi_sio
+ [    3.020000] usbserial: USB Serial support registered for FTDI USB Serial Device
+ [    3.030000] usbcore: registered new interface driver pl2303
+ [    3.040000] usbserial: USB Serial support registered for pl2303
+ [    3.050000] rtc rtc0: alarm rollover not handled
+ [    3.050000] rtc rtc0: invalid alarm value: 1900-6-5 17:56:9
+ [    3.070000] at91_rtc fffffeb0.rtc: rtc core: registered fffffeb0.rtc as rtc0
+ [    3.070000] at91_rtc fffffeb0.rtc: AT91 Real Time Clock driver.
+ [    3.080000] i2c /dev entries driver
+ [    3.090000] AT91: Starting after wakeup
+ [    3.100000] atmel_mci f0000000.mmc: version: 0x505
+ [    3.100000] atmel_mci f0000000.mmc: using dma0chan3 for DMA transfers
+ [    3.110000] atmel_mci f0000000.mmc: No vmmc regulator found
+ [    3.120000] atmel_mci f0000000.mmc: No vqmmc regulator found
+ [    3.160000] atmel_mci f0000000.mmc: Atmel MCI controller at 0xf0000000 irq 25, 1 slots
+ [    3.170000] atmel_aes f8038000.aes: version: 0x135
+ [    3.190000] atmel_aes f8038000.aes: Atmel AES - Using dma1chan0, dma1chan1 for DMA transfers
+ [    3.200000] atmel_sha f8034000.sha: version: 0x410
+ [    3.210000] atmel_sha f8034000.sha: using dma1chan2 for DMA transfers
+ [    3.220000] atmel_sha f8034000.sha: initialization failed.
+ [    3.220000] atmel_sha: probe of f8034000.sha failed with error -22
+ [    3.230000] atmel_tdes f803c000.tdes: version: 0x701
+ [    3.230000] atmel_tdes f803c000.tdes: using dma1chan2, dma1chan3 for DMA transfers
+ [    3.250000] mmc0: host does not support reading read-only switch, assuming write-enable
+ [    3.260000] atmel_tdes f803c000.tdes: Atmel DES/TDES
+ [    3.270000] usbcore: registered new interface driver usbhid
+ [    3.270000] usbhid: USB HID core driver
+ [    3.280000] mmc0: new high speed SDHC card at address 1234
+ [    3.290000] mmcblk0: mmc0:1234 SA04G 3.69 GiB
+ [    3.300000] NET: Registered protocol family 10
+ [    3.310000] sit: IPv6 over IPv4 tunneling driver
+ [    3.320000] NET: Registered protocol family 17
+ [    3.330000]  mmcblk0: p1 p2 p3 p4
+ [    3.350000] input: ahb:apb:gpio_keys as /devices/soc0/ahb/ahb:apb/ahb:apb:gpio_keys/input/input0
+ [    3.370000] at91_rtc fffffeb0.rtc: setting system clock to 2017-06-16 16:45:08 UTC (1497631508)
+ [    3.400000] ALSA device list:
+ [    3.400000]   No soundcards found.
+ [    3.410000] EXT4-fs (mmcblk0p2): couldn't mount as ext3 due to feature incompatibilities
+ [    3.420000] EXT4-fs (mmcblk0p2): couldn't mount as ext2 due to feature incompatibilities
+ [    3.870000] EXT4-fs (mmcblk0p2): mounted filesystem with ordered data mode. Opts: (null)
+ [    3.880000] VFS: Mounted root (ext4 filesystem) on device 179:2.
+ [    3.900000] devtmpfs: mounted
+ [    3.900000] Freeing unused kernel memory: 312K (c071e000 - c076c000)
+ INIT: version 2.88 booting
+ [    4.240000] EXT4-fs (mmcblk0p2): re-mounted. Opts: (null)
+ INIT: Entering runlevel: 3
+ [    6.150000] bmp085 0-0077: Successfully initialized bmp085!
+ [    6.220000] ina2xx 0-0040: power monitor ina219 (Rshunt = 100000 uOhm)
+ mkdir: cannot create directory '/data/logs': File exists
+ ln: failed to create symbolic link '/var/www/data/data': Operation not permitted
+ Starting syslog-ng daemon: [    7.120000] random: syslog-ng urandom read with 43 bits of entropy available
+ OK
+ Starting irqbalance: OK
+ Initializing random number generator... done.
+ Starting system message bus: done
+ Starting network: Internet Systems Consortium DHCP Client 4.3.5
+ Copyright 2004-2016 Internet Systems Consortium.
+ All rights reserved.
+ For info, please visit https://www.isc.org/software/dhcp/
+ 
+ [    9.850000] IPv6: ADDRCONF(NETDEV_UP): eth0: link is not ready
+ Listening on LPF/eth0/fc:c2:3d:0a:c8:a6
+ Sending on   LPF/eth0/fc:c2:3d:0a:c8:a6
+ Sending on   Socket/fallback
+ DHCPDISCOVER on eth0 to 255.255.255.255 port 67 interval 7
+ [   11.720000] macb f802c000.ethernet eth0: link up (100/Full)
+ [   11.720000] IPv6: ADDRCONF(NETDEV_CHANGE): eth0: link becomes ready
+ DHCPDISCOVER on eth0 to 255.255.255.255 port 67 interval 14
+ DHCPREQUEST on eth0 to 255.255.255.255 port 67
+ DHCPOFFER from 192.168.1.1
+ DHCPACK from 192.168.1.1
+ bound to 192.168.1.200 -- renewal in 9725 seconds.
+ OK
+ Starting chrony: OK
+ Starting lighttpd: [   26.300000] Adjusting tcb_clksrc more than 11% (1765296643 vs -2037524668)
+ [   34.320000] random: nonblocking pool is initialized
+ OK
+ ssh-keygen: generating new host keys: RSA DSA ECDSA ED25519
+ Starting sshd: OK
+ Starting homerd: OK
+ Starting atd: OK
+ 
+ Welcome to Homer
+ 99.99.1-build_2017-06-16-180047
+ homer login: root
+ Password:
+ Last login: Fri Jun 16 18:46:13 on console
+ [root@homer ~]# uname -a
+ Linux homer 4.4.16 #8 Fri Jun 16 17:59:32 CEST 2017 armv7l GNU/Linux
+ [root@homer ~]# cat /etc/homer.version
+ 99.99.1-build_2017-06-16-180047
+ [root@homer ~]#
 
 ==Homer emulator==
 
@@ -302,7 +659,7 @@ Rebuild the rootfs
  cd /wks/buildroot-2016.05/
  make
 
-Ready to [[Main_Page#Burn_the_SDcard | Burn a new SD]]
+Ready to [[Homer#Burn_the_SDcard | Burn a new SD]]
 
 '''MEMO''' When all works fine move to a newer version of main libs and tools (kernel,glibc,gcc)
 
@@ -485,7 +842,32 @@ Reading example
    Temp=22.20 Pressure=1017.78
 
 ==== i2c ina219 devtree ====
-[http://elixir.free-electrons.com/linux/v3.14/source/Documentation/devicetree/bindings/i2c/ina2xx.txt Linux docs]
+
+ ina2xx properties
+ 
+ Required properties:
+ - compatible: Must be one of the following: 
+ 	- "ti,ina219" for ina219
+ 	- "ti,ina220" for ina220
+ 	- "ti,ina226" for ina226
+ 	- "ti,ina230" for ina230
+ - reg: I2C address
+ 
+ Optional properties:
+ 
+ - shunt-resistor
+ 	Shunt resistor value in micro-Ohm
+ 
+ Example:
+ 
+ ina220@44 {
+ 	compatible = "ti,ina220";
+ 	reg = <0x44>;
+ 	shunt-resistor = <1000>;
+ };
+[http://elixir.free-electrons.com/linux/v3.14/source/Documentation/devicetree/bindings/i2c/ina2xx.txt From Linux docs]
+
+
 
  [root@homer hwmon0]# pwd
  /sys/class/i2c-adapter/i2c-0/0-0040/hwmon/hwmon0
@@ -531,6 +913,37 @@ Reading example
  Rsens: 81.26 mW - .01 mV 16.55 mA (Bus Voltage 4.78 V)
  + echo 'Current energy usage: 81.26 mW 16.55 mA 4.78 V'
  Current energy usage: 81.26 mW 16.55 mA 4.78 V
+
+=== Analog To Digital converter ===
+
+[https://www.at91.com/linux4sam/bin/view/Linux4SAM/IioAdcDriver at91 reference]
+
+ Module is at91_adc
+
+ [root@homer ~]# ls -l /sys/bus/iio/devices/iio\:device0/
+ total 0
+ drwxr-xr-x 2 root root    0 Jun 16 19:11 buffer/
+ -r--r--r-- 1 root root 4096 Jun 16 19:11 dev
+ -rw-r--r-- 1 root root 4096 Jun 16 19:11 in_voltage0_raw
+ -rw-r--r-- 1 root root 4096 Jun 16 19:11 in_voltage10_raw
+ -rw-r--r-- 1 root root 4096 Jun 16 19:11 in_voltage11_raw
+ -rw-r--r-- 1 root root 4096 Jun 16 19:11 in_voltage1_raw
+ -rw-r--r-- 1 root root 4096 Jun 16 19:11 in_voltage2_raw
+ -rw-r--r-- 1 root root 4096 Jun 16 19:11 in_voltage3_raw
+ -rw-r--r-- 1 root root 4096 Jun 16 19:11 in_voltage4_raw
+ -rw-r--r-- 1 root root 4096 Jun 16 19:11 in_voltage5_raw
+ -rw-r--r-- 1 root root 4096 Jun 16 19:11 in_voltage6_raw
+ -rw-r--r-- 1 root root 4096 Jun 16 19:11 in_voltage7_raw
+ -rw-r--r-- 1 root root 4096 Jun 16 19:11 in_voltage8_raw
+ -rw-r--r-- 1 root root 4096 Jun 16 19:11 in_voltage9_raw
+ -rw-r--r-- 1 root root 4096 Jun 16 19:11 in_voltage_scale
+ -r--r--r-- 1 root root 4096 Jun 16 19:11 name
+ lrwxrwxrwx 1 root root    0 Jun 16 19:11 of_node -> '../../../../../../firmware/devicetree/base/ahb/apb/adc@f8018000'/
+ drwxr-xr-x 2 root root    0 Jun 16 19:11 power/
+ drwxr-xr-x 2 root root    0 Jun 16 19:11 scan_elements/
+ lrwxrwxrwx 1 root root    0 Jun 16 19:11 subsystem -> ../../../../../../bus/iio/
+ drwxr-xr-x 2 root root    0 Jun 16 19:11 trigger/
+ -rw-r--r-- 1 root root 4096 Jun 16 19:11 uevent
 
 === interface status ===
 
@@ -712,3 +1125,4 @@ wiki setting in
 == Kicad ==
 === Per stampare ===
 Tracciatore, PCB esce il ps poi con okular apro il PS e stampo un pdf che trovo in HOME->PDF
+
