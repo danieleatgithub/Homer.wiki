@@ -269,11 +269,9 @@ Make FS - ----- Root Home -----
 bmp085.sh  debug  ina219.sh  key_rawtest.sh  lcd_hello.sh  lcd_light.sh  lcd_reset.sh
 Make FS - ---------------------
 Make FS - Unmounting FS ...Make FS - Done
-====================================
-====================================
+-------------------------------------------------------------
 You can remove SD card ... Good Luck
-====================================
-====================================
+-------------------------------------------------------------
 daniele@debian64-devel:~/linux/buildroot/burn$
 
 
