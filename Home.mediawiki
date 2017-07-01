@@ -3,14 +3,14 @@ This wiki is a mirror of the original wiki page update on my development envirom
 Homer is my experimental 'Smart Home Box'
 
 
-==Backlog==
-=== memo ===
-* use led for display light and remove led from dts
+==Homer now eat 73 mW==
 
+==Backlog==
 === Architecturals Menhir ===
 * C++ homerd deamon is the only one process that lives 365/24 Django and other processes will be started on demand
-* sqlite sensor DB MUSTreadonly for all except homerd
+* sqlite sensor DB MUST readonly for all except homerd
 * homerd MUST be optimized for power consumption
+* low low low low power consumption more lower than EU say [https://ec.europa.eu/energy/en/topics/energy-efficiency/energy-efficient-products/standby Standby and off-mode] [https://ec.europa.eu/energy/sites/ener/files/documents/guidelines%20for%20SMEs%201275_2008_oct_09.pdf  Guidelines]
 
 === Items ===
 {| class="wikitable"
@@ -48,6 +48,13 @@ Homer is my experimental 'Smart Home Box'
 |Y
 |Y
 |Factory pattern for creation
+|-
+|Display
+|Development
+|QUEUED
+|Y
+|Y
+|Use led device for display backlight
 |-
 |SD Burner
 |Development
@@ -188,9 +195,7 @@ lrwxrwxrwx 1 daniele daniele     18 giu 16 21:24 linux -> /wks/linux-4.4.16/
 daniele@debian64-devel:~/linux$ ./MAKE_ME
 make ARCH=arm CROSS_COMPILE=arm-buildroot-linux-gnueabi-   at91-sama5d3_acquaa5_defconfig
 make ARCH=arm menuconfig  __Or__  make ARCH=arm xconfig
-=========================================================================
-=========================================================================
-=========================================================================
+-------------------------------------------------------------
 make ARCH=arm CROSS_COMPILE=arm-buildroot-linux-gnueabi- at91-sama5d3_acquaa5.dtb
 make -j8 ARCH=arm CROSS_COMPILE=arm-buildroot-linux-gnueabi- zImage
 make -j8 ARCH=arm CROSS_COMPILE=arm-buildroot-linux-gnueabi- modules
@@ -1011,7 +1016,7 @@ Workqueue: events rtc_timer_do_work
 
 ==Error and fix==
 
-==== OPEN 2017-06-10 MEDIUM: hangs on halt====
+==== CLOSED 2017-06-10 MEDIUM: hangs on halt====
 <pre>
 [root@homer ~]# shutdown -h now
 INIT: Switching to[root@homer ~]# Stopping atd: start-stop-daemon: warning: failed to kill 780: No such process
@@ -1060,6 +1065,20 @@ Stopping syslog-ng daemon: OK
 [ 2547.520000]  r7:fee1dead
 [ 2547.520000] [<c003c92c>] (SyS_reboot) from [<c000f9c0>] (ret_fast_syscall+0x0/0x1c)
 [ 2547.520000]  r7:00000058 r6:00000000 r5:00000002 r4:bed64e74
+</pre>
+
+* Wrong kernel RTC setup
+now is
+<pre>
+daniele@debian64-devel:/wks/workspace/Homer/SDBuilder/config_backups/33-shunt_reduced$ grep RTC linux_.config  | grep y
+CONFIG_RTC_LIB=y
+CONFIG_RTC_CLASS=y
+CONFIG_RTC_HCTOSYS=y
+CONFIG_RTC_SYSTOHC=y
+CONFIG_RTC_INTF_SYSFS=y
+CONFIG_RTC_INTF_PROC=y
+CONFIG_RTC_INTF_DEV=y
+CONFIG_RTC_DRV_AT91RM9200=y
 </pre>
 
 ==== CLOSED 2016-12-03 FATAL: kernel too old====
@@ -1125,4 +1144,3 @@ wiki setting in
 == Kicad ==
 === Per stampare ===
 Tracciatore, PCB esce il ps poi con okular apro il PS e stampo un pdf che trovo in HOME->PDF
-
