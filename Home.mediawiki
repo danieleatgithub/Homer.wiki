@@ -601,7 +601,7 @@ Check all removed options in the new version
 Check on the acme site the last supported kernel [http://www.acmesystems.it/compile_linux_4_4 www.acmesystems.it] and
 select manually the kernel header version.
 
-[[https://github.com/danieleatgithub/wikimages/blob/master/khead.JPG| 400 px]]
+[[https://github.com/danieleatgithub/wikimages/blob/master/khead.jpg| 400 px]]
 [[File:khead.jpg | 400 px]]
 
 At the bottom there are all the removed options in the new release, verify that there is no option selected.
