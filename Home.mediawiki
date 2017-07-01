@@ -42,6 +42,13 @@ Homer is my experimental 'Smart Home Box'
 |Y
 |Code reduction
 |-
+|Power
+|Development
+|QUEUED
+|Y
+|Y
+|Reset display after one minutes (power save mode) turn off 3.3V Booster
+|-
 |Sensor Refactoring
 |Development
 |QUEUED
