@@ -1,3 +1,4 @@
+<pre>
 ven 10 feb 2017, 07.02.13, CET
 root@debian64-devel:~# dpkg -l
 Voluto=U (non noto)/I (installato)/R (rimosso)/P (rimosso totale)/H (in attesa)
@@ -2156,3 +2157,4 @@ ii  zip                             3.0-8                amd64                Ar
 ii  zlib1g:amd64                    1:1.2.8.dfsg-2+b1    amd64                compression library - runtime
 ii  zlib1g-dev:amd64                1:1.2.8.dfsg-2+b1    amd64                compression library - development
 ii  zlibc                           0.9k-4.2             amd64                An on-fly auto-uncompressing C library
+</pre>
