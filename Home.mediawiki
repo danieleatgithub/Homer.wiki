@@ -5,6 +5,9 @@ Homer is my experimental 'Smart Home Box'
 
 ==Homer now eat 73 mW==
 
+* [https://ec.europa.eu/energy/en/topics/energy-efficiency/energy-efficient-products/standby EU Standby and off-mode] 
+* [https://ec.europa.eu/energy/sites/ener/files/documents/guidelines%20for%20SMEs%201275_2008_oct_09.pdf  EU Guidelines]
+
 ==Backlog==
 === Architecturals Menhir ===
 * C++ homerd deamon is the only one process that lives 365/24 Django and other processes will be started on demand
