@@ -21,19 +21,19 @@ Homer is my experimental 'Smart Home Box'
 !Emulator
 !Description
 |-
-|Refactoring
+|Kernel
 |Development
 |ONGOING
 |Y
-|Y
-|const refactor
+|N
+|frequency meter kernel module for Hs110lf sensor
 |-
 |Refactoring
 |Development
-|ONGOING
+|QUEUED
 |Y
 |Y
-|Code comment
+|const refactor
 |-
 |Refactoring
 |Development
